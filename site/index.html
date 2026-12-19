@@ -4,189 +4,252 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maya Griffith</title>
-<meta name="claude:search" content="A personal portfolio website for a software engineer and movement teacher. Visitors read a short intro, browse selected projects as image cards, scan a work history timeline and find contact links. Deep green bands with hot pink accents and bold grotesque type, like a modern developer portfolio or personal homepage.">
-<meta name="description" content="Maya Griffith is a software engineer and movement teacher in New York. Projects, experience and contact.">
+<meta name="claude:search" content="A bold personal portfolio website for a software engineer, yoga teacher, runner and content creator. Visitors see a big photo hero, three featured projects as full-width colour panels with app screenshots and video stills, older school projects as cards, an experience timeline and contact links. Deep green, hot pink and sage, heavy grotesque type, like a modern creative developer portfolio.">
+<meta name="description" content="Maya Griffith: software engineer, yoga teacher and creator in Brooklyn. Builder of Cue, teacher at Motion by Maya.">
+<meta property="og:title" content="Maya Griffith">
+<meta property="og:description" content="Software engineer, yoga teacher and creator in Brooklyn.">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#071c15);
 --ink:light-dark(#0c1f19,#eef5f1);
 --soft:light-dark(#4b5d56,#a9bdb4);
---green:light-dark(#0d3b2e,#0d3b2e);
---green2:light-dark(#e7f1ec,#0f2a21);
---pink:light-dark(#e8186d,#ff4f93);
---pinkbg:light-dark(#ffd6e5,#3a1426);
---line:light-dark(#d9e4df,#1f3a30)}
+--green:#0d3b2e;
+--card:light-dark(#eef4f1,#0f2a21);
+--pink:#e8186d;
+--pinklt:#ff9cc2;
+--sage:#44604f;--amber:#e0b06a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(32px,4.4vw,52px)}
+a:focus-visible{outline:3px solid var(--pinklt);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0;letter-spacing:-.025em}
+h2{font-size:clamp(36px,5vw,52px)}
 h3{font-size:21px;letter-spacing:-.01em}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--pink);border-color:var(--pink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:5px 12px;border-radius:999px;background:#ffffff1f}
+svg{width:20px;height:20px;fill:currentColor;flex:none}
 
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;padding-inline:max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
-nav .me{font-weight:800;text-decoration:none;font-size:19px;margin-right:auto}
-nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;padding-inline:max(5vw,16px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+nav .me{font-weight:900;text-decoration:none;font-size:22px;margin-right:auto;letter-spacing:-.03em}
+nav .me i{color:var(--pinklt);font-style:normal}
+nav .links{display:flex;gap:4px}
 nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;opacity:.85}
 nav .links a:hover{opacity:1;background:#ffffff14}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor}
-.btn.fill{background:var(--pink);border-color:var(--pink);color:#fff}
-.btn.fill:hover{filter:brightness(1.08)}
 nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:640px){nav .links{display:none}}
+@media(max-width:700px){nav .links{display:none}}
 
-/* hero */
-.hero{background:var(--green);color:#fff;padding-top:clamp(32px,5vw,72px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:end}
-.hero .txt{padding-bottom:clamp(48px,7vw,104px)}
-.hero h1{font-size:clamp(56px,9vw,128px);line-height:.92;letter-spacing:-.045em}
-.hero .lede{font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin:28px 0 36px;max-width:30ch;color:#e3f0ea}
-.hero .lede b{color:#ff9cc2;font-weight:700}
+.hero{background:var(--green);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .txt{padding-bottom:clamp(56px,8vw,120px)}
+.hero .hi{font-size:clamp(20px,2vw,24px);color:var(--pinklt);font-weight:700;margin-bottom:12px}
+.hero h1{font-size:clamp(60px,10.5vw,156px);line-height:.88;letter-spacing:-.055em;font-weight:900}
+.hero h1 span{display:block;color:var(--pinklt);font-style:italic;font-weight:800;font-size:.62em;letter-spacing:-.04em;margin-top:.12em}
+.hero .lede{font-size:clamp(19px,2vw,24px);line-height:1.4;margin:32px 0 36px;max-width:34ch;color:#d9ebe3}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero .cta .btn:not(.fill){color:#fff}
 .hero .cta .btn:not(.fill):hover{background:#ffffff14}
-.portrait{position:relative;align-self:end}
-.portrait::before{content:"";position:absolute;inset:8% -6% 0 10%;background:var(--pink);border-radius:999px 999px 0 0}
-.portrait img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.tags span{font-size:14px;padding:6px 12px;border-radius:999px;background:#ffffff1a;color:#e3f0ea}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.portrait{max-width:420px;justify-self:center;width:90%}}
+.portrait{position:relative}
+.portrait::before{content:"";position:absolute;inset:6% -10% 0 14%;background:var(--pink);border-radius:999px 999px 0 0}
+.portrait img{position:relative;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:60% 30%;border-radius:999px 999px 0 0}
+.portrait .tag{position:absolute;left:-10%;bottom:12%;background:#fff;color:var(--green);font-weight:800;padding:10px 16px;border-radius:14px;transform:rotate(-4deg);font-size:15px;box-shadow:0 8px 24px #0004}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.portrait{width:78%;max-width:380px;justify-self:center}.portrait .tag{left:-12%}}
 
-/* now */
-.now{background:var(--pinkbg)}
-.now h2{margin-bottom:clamp(24px,3vw,40px)}
-.now .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
-.now article{background:var(--bg);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
-.now article p{color:var(--soft)}
-.now article a.go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--pink);text-decoration:none}
-.now article a.go:hover{text-decoration:underline}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
+.marquee{background:var(--pink);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:800;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.02em}
+.marquee div{display:inline-flex;gap:28px;padding-right:28px;animation:roll 40s linear infinite}
+.marquee b{color:var(--green)}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee div{animation:none}*{transition:none!important}}
 
-/* work */
+.feat{color:#fff}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.feat .when{font-weight:700;opacity:.85}
+.feat h2{font-size:clamp(52px,7.5vw,104px);letter-spacing:-.05em;margin:10px 0 20px;line-height:.95}
+.feat p.d{font-size:clamp(18px,1.6vw,20px);line-height:1.5;max-width:46ch;opacity:.94}
+.feat ul{margin:22px 0 26px;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{padding-left:28px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:50%;background:var(--dot)}
+.feat .chips{margin-bottom:28px}
+.feat .acts{display:flex;gap:12px;flex-wrap:wrap}
+.feat .acts .btn{background:#fff;border-color:#fff;color:var(--fg)}
+.feat .acts .btn.ghost{background:transparent;color:#fff;border-color:#ffffffa0}
+.cue{background:var(--sage);--dot:var(--amber);--fg:var(--sage)}
+.cue h2 i{color:var(--amber);font-style:normal}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.phones img{border-radius:28px;border:8px solid #1c1b19;box-shadow:0 30px 60px #0005}
+.phones img:last-child{margin-top:60px}
+.mbm{background:var(--pink);--dot:var(--green);--fg:var(--pink)}
+.mbm .pic{position:relative}
+.mbm .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.mbm .pic .tag{position:absolute;right:-12px;top:24px;background:var(--green);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;transform:rotate(3deg)}
+.mbm .wrap>div:first-child{order:2}
+.ugc{background:#141414;--dot:var(--pink);--fg:#141414}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:28px}
+.reels figure{margin:0}
+.reels img{border-radius:18px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.reels figcaption{font-size:14px;opacity:.75;margin-top:8px}
+.reels figure:nth-child(2){transform:translateY(-28px)}
+@media(max-width:860px){.feat .wrap{grid-template-columns:1fr}.mbm .wrap>div:first-child{order:0}.mbm .pic .tag{right:8px}}
+
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
 .head p{color:var(--soft);max-width:46ch}
-.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(20px,2.4vw,32px)}
-.proj{display:flex;flex-direction:column;text-decoration:none;border-radius:20px;overflow:hidden;background:var(--green2);transition:transform .2s}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.proj{display:flex;flex-direction:column;text-decoration:none;border-radius:20px;overflow:hidden;background:var(--card);transition:transform .2s}
 .proj:hover{transform:translateY(-4px)}
 .proj .pic{aspect-ratio:16/10;background:#fff;overflow:hidden}
-.proj .pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.proj:hover .pic img{transform:scale(1.04)}
-.proj .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .pic img{width:100%;height:100%;object-fit:cover}
+.proj .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .proj .meta{font-size:14px;color:var(--soft)}
-.proj p{color:var(--soft);font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.chips span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
-.proj .arrow{color:var(--pink);font-weight:700}
+.proj p{color:var(--soft);font-size:15px;line-height:1.5}
+.proj .arrow{color:var(--pink);font-weight:700;margin-top:auto;padding-top:4px;font-size:15px}
 
-/* experience */
 .exp{background:var(--green);color:#fff}
 .exp .head p{color:#bcd3c9}
 .rows{border-top:1px solid #ffffff26}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,2.4fr);gap:24px;padding:28px 0;border-bottom:1px solid #ffffff26}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,2.4fr);gap:24px;padding:26px 0;border-bottom:1px solid #ffffff26}
 .row .when{color:#bcd3c9;font-size:15px}
-.row .org{color:#ff9cc2;font-weight:700;display:block;margin-top:4px}
+.row .when b{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:8px}
+.row .org{color:var(--pinklt);font-weight:700;display:block;margin-top:4px}
 .row p{color:#d6e6df}
 @media(max-width:860px){.row{grid-template-columns:1fr;gap:6px}}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
 .edu>div{background:#ffffff12;border-radius:20px;padding:26px}
-.edu .big{font-size:clamp(28px,3vw,40px);font-weight:800;color:#ff9cc2;line-height:1}
+.edu .big{font-size:clamp(24px,2.4vw,30px);font-weight:800;color:var(--pinklt);line-height:1.05}
 .edu p{color:#d6e6df;margin-top:8px}
 
-/* about */
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);align-items:center}
-.about img{border-radius:24px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px);align-items:center}
+.about img{border-radius:999px 999px 28px 28px;width:100%;aspect-ratio:4/5;object-fit:cover}
 .about p{margin-top:20px;max-width:60ch;color:var(--soft)}
-.about p:first-of-type{color:var(--ink);font-size:20px;line-height:1.45}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+.about p.big{color:var(--ink);font-size:clamp(20px,2vw,24px);line-height:1.4}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about img{max-width:420px}}
 
-/* contact */
 .contact{background:var(--pink);color:#fff}
-.contact h2{font-size:clamp(40px,7vw,88px);letter-spacing:-.04em}
-.contact .mail{display:inline-block;font-size:clamp(22px,3.4vw,40px);font-weight:700;margin:24px 0 36px;text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
+.contact h2{font-size:clamp(56px,10vw,140px);letter-spacing:-.05em;line-height:.9}
+.contact .mail{display:inline-block;font-size:clamp(22px,3.4vw,40px);font-weight:700;margin:28px 0 36px;text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
 .social{display:flex;flex-wrap:wrap;gap:12px}
-.social a{color:#fff}
 .social a:hover{background:#ffffff1f}
 footer{background:var(--green);color:#bcd3c9;font-size:14px;padding:24px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-svg{width:20px;height:20px;fill:currentColor;flex:none}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="me" href="#top">Maya Griffith</a>
+    <a class="me" href="#top">maya<i>.</i></a>
     <div class="links">
-      <a href="#now">Now</a>
-      <a href="#work">Work</a>
+      <a href="#building">Building</a>
+      <a href="#work">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="btn fill" href="Griffith_Maya_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a class="btn fill" href="#contact">Say hi</a>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="txt">
-      <h1>Hi, I'm Maya.</h1>
-      <p class="lede">I'm a <b>software engineer</b> and <b>movement teacher</b> in New York. I build fast, accessible, good-looking software, and I teach vinyasa and calisthenics.</p>
+      <p class="hi">Hi, I'm</p>
+      <h1>Maya Griffith<span>and I build things.</span></h1>
+      <p class="lede">Full stack developer at Healthfirst, yoga teacher and creator in Brooklyn. On the side I'm building Cue, an app for yoga teachers, and teaching vinyasa as Motion by Maya.</p>
       <div class="cta">
-        <a class="btn fill" href="#work">See my work</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn fill" href="#building">See what I'm building</a>
+        <a class="btn" href="https://github.com/mayagriffith" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="tags"><span>React</span><span>Python</span><span>FastAPI</span><span>AWS</span><span>Machine learning</span><span>Accessibility</span><span>Yoga teacher</span></div>
     </div>
-    <div class="portrait"><img src="img/maya.jpg" alt="Maya smiling, with pink-tipped hair and a green graduation stole" width="1000" height="1250"></div>
+    <div class="portrait">
+      <img src="img/hero.jpg" alt="Maya in dancer pose in front of a waterfall" width="669" height="900">
+      <span class="tag">Engineer by day, on the mat by night</span>
+    </div>
   </div>
 </header>
 
-<section class="band now" id="now">
-  <div class="wrap">
-    <div>
-      <h2>What I'm up to now</h2>
-    </div>
-    <div>
-      <div class="grid">
-        <article>
-          <h3>Cue</h3>
-          <p>A yoga product I'm designing and building from the ground up.</p>
-          <a class="go" href="https://cueyoga.com" target="_blank" rel="noopener">cueyoga.com →</a>
-        </article>
-        <article>
-          <h3>Motion by Maya</h3>
-          <p>My movement practice: vinyasa yoga, calisthenics and handstands, with classes for individuals and teams.</p>
-          <a class="go" href="https://motionbymaya.com" target="_blank" rel="noopener">motionbymaya.com →</a>
-        </article>
-        <article>
-          <h3>Engineering</h3>
-          <p>Building web apps end to end, from interface to API to deploy, with a soft spot for accessibility and clean UI.</p>
-          <a class="go" href="https://github.com/mayagriffith" target="_blank" rel="noopener">GitHub →</a>
-        </article>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<main id="building">
+  <section class="band feat cue">
+    <div class="wrap">
+      <div>
+        <span class="when">2026 · Side project, founder and engineer</span>
+        <h2>Cue<i>.</i></h2>
+        <p class="d">An AI-powered class companion for yoga and movement teachers. It grew out of my own teaching: plan a class, teach it from one calm screen, and remember what worked.</p>
+        <ul>
+          <li>Visual sequence builder with drag to reorder, undo and balance analytics</li>
+          <li>Snap a handwritten class plan and it becomes a sequence</li>
+          <li>Full-screen teaching mode with timers, cues and breath counts</li>
+          <li>AI class generation and reflections, with 150+ illustrated poses</li>
+        </ul>
+        <div class="chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>OpenAI</span><span>RevenueCat</span></div>
+        <div class="acts"><a class="btn" href="https://cueyoga.com" target="_blank" rel="noopener">Try Cue →</a></div>
       </div>
-      <p class="note">Draft copy for this section, to be confirmed.</p>
+      <div class="phones">
+        <img src="img/cue-builder.jpg" alt="Cue's sequence builder on a phone" width="627" height="900" loading="lazy">
+        <img src="img/cue-teach.jpg" alt="Cue's teaching mode, showing Warrior II with a timer" width="595" height="900" loading="lazy">
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="band feat mbm">
+    <div class="wrap">
+      <div>
+        <span class="when">Yoga teacher · Brooklyn</span>
+        <h2>Motion by Maya</h2>
+        <p class="d">Modern vinyasa and power yoga with real strength, balance and mobility work. I teach in studios, in offices and in people's living rooms, plus a donation-based Thursday flow on Zoom.</p>
+        <ul>
+          <li>200-hour certified through Ulu Yoga</li>
+          <li>I built the site too: live class calendar, blog and newsletter</li>
+          <li>Zoom sign-ups with automatic reminder emails on Netlify Functions</li>
+        </ul>
+        <div class="chips"><span>React</span><span>Vite</span><span>Tailwind</span><span>Netlify Functions</span><span>Resend</span></div>
+        <div class="acts"><a class="btn" href="https://motionbymaya.com" target="_blank" rel="noopener">motionbymaya.com →</a><a class="btn ghost" href="https://instagram.com/motionbymaya" target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+      <div class="pic">
+        <img src="img/motion.jpg" alt="Maya in crow pose on a beach" width="591" height="1000" loading="lazy">
+        <span class="tag">Strong, not stiff</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band feat ugc">
+    <div class="wrap">
+      <div>
+        <span class="when">UGC creator · NYC</span>
+        <h2>Maya Creates</h2>
+        <p class="d">Short vertical videos for fitness, wellness, beauty and lifestyle brands that feel like a friend's recommendation. I write, film and edit everything, with several hooks per concept so brands can test what performs.</p>
+        <ul>
+          <li>Product demos, get-ready-with-me, try-ons and honest reviews</li>
+          <li>Hand-coded portfolio site with tap-to-play reels</li>
+        </ul>
+        <div class="acts"><a class="btn" href="mailto:mayacreatesnyc@gmail.com">mayacreatesnyc@gmail.com</a></div>
+      </div>
+      <div class="reels">
+        <figure><img src="img/ugc-halara.jpg" alt="Activewear demo video still" width="450" height="800" loading="lazy"><figcaption>Halara activewear</figcaption></figure>
+        <figure><img src="img/ugc-liquid.jpg" alt="Liquid I.V. product demo video still" width="450" height="800" loading="lazy"><figcaption>Liquid I.V.</figcaption></figure>
+        <figure><img src="img/ugc-ode.jpg" alt="Fragrance get-ready-with-me video still" width="450" height="800" loading="lazy"><figcaption>Juliette Has a Gun</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
 
 <section class="band" id="work">
   <div class="wrap">
     <div class="head">
-      <h2>Selected work</h2>
-      <p>Machine learning, simulation, databases and web projects from school, research and side projects.</p>
+      <h2>More projects</h2>
+      <p>Machine learning, simulation, databases and web projects from school and research.</p>
     </div>
     <div class="projects" id="projects"></div>
   </div>
@@ -196,66 +259,74 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
   <div class="wrap">
     <div class="head">
       <h2>Experience</h2>
-      <p>Engineering, research, teaching and leadership.</p>
+      <p>Engineering, data science, research and teaching.</p>
     </div>
     <div class="rows" id="rows"></div>
     <div class="edu">
-      <div><div class="big">MS, Computer Science</div><p>University of Vermont, 2023 to 2024. GPA 3.94.</p></div>
-      <div><div class="big">BS, Computer Science</div><p>University of Vermont, 2020 to 2023. Dean's List, Presidential Scholarship, Mariafranca Morselli Leadership Award, Tapia Conference Scholarship.</p></div>
+      <div><div class="big">MS, Computer Science</div><p>University of Vermont, 2024. GPA 3.94.</p></div>
+      <div><div class="big">BS, Computer Science</div><p>University of Vermont, 2023. Dean's List, Presidential Scholarship, Mariafranca Morselli Leadership Award.</p></div>
+      <div><div class="big">200-hour yoga teacher training</div><p>Ulu Yoga. Functional anatomy, vinyasa and hatha sequencing, breathwork.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band about" id="about">
   <div class="wrap">
-    <img src="img/maya-young.jpg" alt="Maya as a young kid at a computer" width="700" height="518" loading="lazy">
+    <img src="img/maya-now.jpg" alt="Maya smiling at home" width="800" height="800" loading="lazy">
     <div>
       <h2>About me</h2>
-      <p>Technology spoke to me at a young age. I loved the creativity and problem solving it gave me, and in college I found my passion for building fast and beautiful software.</p>
-      <p>I studied computer science at the University of Vermont, where I did research with the Art + AI group, taught Python and C++ as a TA, and led the Society of Women in Computer Science. Outside of code I teach yoga and calisthenics in New York.</p>
+      <p class="big">I've loved building things with computers since I was a kid. These days I build software, teach yoga, and run long distances around New York.</p>
+      <p>By day I'm a full stack developer at Healthfirst. Before that I interned in data science at Rockstar Games and in software engineering at 21.co. I studied computer science at the University of Vermont, where I did AI research with the Art + AI group, taught Python and C++, and led the Society of Women in Computer Science. I care about software that's fast, accessible and a little bit beautiful.</p>
+      <p>Away from the keyboard I lift, I've danced ballet, and I teach movement to people who don't think they're "yoga people." Cue is where those two halves of my life meet.</p>
     </div>
   </div>
 </section>
 
 <section class="band contact" id="contact">
   <div class="wrap">
-    <h2>Let's talk.</h2>
+    <h2>Let's make something.</h2>
     <a class="mail" href="mailto:mayaegriffith@gmail.com">mayaegriffith@gmail.com</a>
     <div class="social">
       <a class="btn" href="https://github.com/mayagriffith" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/maya-griffith/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
       <a class="btn" href="https://www.instagram.com/mayagriffith/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>Instagram</a>
-      <a class="btn" href="Griffith_Maya_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 Maya Griffith</span><span>Built by hand in New York.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Maya Griffith · Brooklyn, NY</span><span>Designed and built by hand.</span></div></footer>
 
 <script>
 {
+const roles=['Full stack developer @ Healthfirst','Yoga teacher','Marathon runner','Founder of Cue','UGC creator','Brooklyn'];
+const one=roles.map(r=>`<span>${r}</span><b>✦</b>`).join('');
+document.getElementById('mq').innerHTML=one+one+one+one;
+
 const projects=[
-  {t:'Healing Leaves',y:'Research · 2023',img:'leaf3',d:'A CycleGAN model in PyTorch that renders photos of damaged leaves as healthy ones, built with UVM\'s Art + AI group.',s:['PyTorch','Python','GANs','Research'],u:'https://docs.google.com/presentation/d/1RSefRpBTymY_G6ExXZa4Z4gqJKn0t-aY1kjPQaWF6uU/edit?usp=sharing'},
-  {t:'Evolving walking robots',y:'Evolutionary Robotics · UVM',img:'robot',d:'Simulated robots in a Python physics engine, then tested how the number of hidden neurons changed how well evolution could teach them to walk.',s:['Python','Neural networks','Evolutionary algorithms'],u:'https://www.youtube.com/watch?v=ahmDUK0I_Fo'},
-  {t:'Self-checkout model',y:'Modeling · 2023',img:'model',d:'A cellular automaton model comparing how efficient self-checkout is against traditional cashiers.',s:['Python','Cellular automata','Data analysis'],u:'https://docs.google.com/document/d/1V1IES76iS9mI8swTEqk-1lO3llrErwrD/edit?usp=sharing&ouid=110237877314434321395&rtpof=true&sd=true'},
-  {t:'Language learning music finder',y:'Human-Computer Interaction · 2022',img:'language',d:'Song recommendations in a learner\'s target language, designed from personas, wireframes and focus groups, and built to WCAG AAA.',s:['Flask','JavaScript','Accessibility','UX research'],u:'https://github.com/alynkirscht/hciFinalProject'},
-  {t:'Cryptocurrency system',y:'Secure Distributed Computing',img:'crypto',d:'A working cryptocurrency and blockchain in Python, with an interface to send and verify transactions.',s:['Python','Blockchain','Jupyter'],u:'https://www.youtube.com/watch?v=TQdrEWTbIS0&t=24s'},
-  {t:'SWiCS website',y:'Society of Women in CS',img:'swics',d:'Designed in Figma and built the website for UVM\'s Society of Women in Computer Science.',s:['Figma','PHP','HTML/CSS'],u:'https://github.com/mayagriffith/SWiCSWebsite'},
-  {t:'Pet store point of sale',y:'Database Systems · UVM',img:'pet',d:'A command line point of sale for a pet costume store that stores, queries and totals sales in SQL.',s:['SQL','Databases'],u:'https://github.com/mayagriffith/POS-pet-store'},
-  {t:'Geometry Dash-style runner',y:'Game development',img:'geometry',d:'A side-scrolling jump game with levels made in Tiled, tracking time and tries until you clear the level.',s:['Python Arcade','Tiled','Game dev'],u:'https://docs.google.com/presentation/d/1MZ_TnS0jXfVr9viUmCy_gYqzmpUY356LfjLOLnmO-Z8/edit?usp=sharing'}
+  {t:'Healing Leaves',y:'AI research · 2023',img:'leaf3',d:'A CycleGAN model in PyTorch that renders photos of damaged leaves as healthy ones.',u:'https://docs.google.com/presentation/d/1RSefRpBTymY_G6ExXZa4Z4gqJKn0t-aY1kjPQaWF6uU/edit?usp=sharing'},
+  {t:'Evolving walking robots',y:'Evolutionary robotics',img:'robot',d:'Simulated robots that evolve to walk, testing how hidden neuron counts change the result.',u:'https://www.youtube.com/watch?v=ahmDUK0I_Fo'},
+  {t:'Self-checkout model',y:'Simulation · 2023',img:'model',d:'A cellular automaton comparing self-checkout against traditional cashiers.',u:'https://docs.google.com/document/d/1V1IES76iS9mI8swTEqk-1lO3llrErwrD/edit?usp=sharing&ouid=110237877314434321395&rtpof=true&sd=true'},
+  {t:'Language music finder',y:'HCI · 2022',img:'language',d:'Song picks in the language you\'re learning, designed from user research and built to WCAG AAA.',u:'https://github.com/alynkirscht/hciFinalProject'},
+  {t:'Cryptocurrency system',y:'Distributed computing',img:'crypto',d:'A working cryptocurrency and blockchain in Python with a transaction interface.',u:'https://www.youtube.com/watch?v=TQdrEWTbIS0&t=24s'},
+  {t:'SWiCS website',y:'Women in CS, UVM',img:'swics',d:'Designed in Figma and built the club\'s website in PHP.',u:'https://github.com/mayagriffith/SWiCSWebsite'},
+  {t:'Pet store POS',y:'Database systems',img:'pet',d:'A command line point of sale that stores, queries and totals sales in SQL.',u:'https://github.com/mayagriffith/POS-pet-store'},
+  {t:'Side-scrolling runner',y:'Game dev',img:'geometry',d:'A jump-the-obstacles game in Python Arcade with levels built in Tiled.',u:'https://docs.google.com/presentation/d/1MZ_TnS0jXfVr9viUmCy_gYqzmpUY356LfjLOLnmO-Z8/edit?usp=sharing'}
 ];
 const jobs=[
-  {w:'Jun to Aug 2023',r:'Software Engineering Intern',o:'21.co, New York',d:'On a team of five, built a mock exchange-traded product portfolio app with React, FastAPI and AWS. Led the interface and wired in real-time data, from first commit through deploy.'},
-  {w:'Jan 2023 to 2024',r:'Research Programmer',o:'Art + AI Group, UVM',d:'Led the CycleGAN leaf-healing system. Co-led research for the American Heart Association, with web development and Matomo analytics for several clinical trials.'},
-  {w:'Sep 2021 to May 2023',r:'Teaching Assistant',o:'UVM Computer Science',d:'Ran office hours and graded projects for Intro to Python and Data Structures in C++, supporting more than 100 students.'},
-  {w:'Sep 2022 to May 2023',r:'Communications Assistant',o:'UVM CEMS and Student Services',d:'Kept university websites up to date in Drupal and WordPress, with a focus on WCAG accessibility, and made content in Canva.'},
-  {w:'Sep 2021 to May 2023',r:'President',o:'Society of Women in CS, UVM',d:'Worked with student government, the CS department and corporate partners to run workshops, networking events, the CS fair and a Women in STEM conference.'},
-  {w:'Jun to Aug 2022',r:'Teaching Assistant',o:'Girls Who Code',d:'Taught HTML, CSS and JavaScript to high school girls and built a community of mentorship.'},
-  {w:'2019 to 2020',r:'Computer Science Teacher',o:'Code Ninjas',d:'Taught JavaScript, Scratch and programming basics to kids aged 5 to 14.'}
+  {now:1,w:'Sep 2024 to now',r:'Full Stack Developer',o:'Healthfirst, New York',d:'Building full stack software at one of New York\'s largest nonprofit health insurers.'},
+  {now:1,w:'2026',r:'Founder and Engineer',o:'Cue',d:'Designing and building a cross-platform app for yoga teachers end to end: React Native, Supabase, AI features, subscriptions and the launch.'},
+  {now:1,w:'Brooklyn',r:'Yoga Teacher',o:'Motion by Maya',d:'Teaching vinyasa and power yoga to private clients, corporate teams and studio classes, plus a weekly Zoom flow.'},
+  {now:1,w:'NYC',r:'UGC Creator',o:'Maya Creates',d:'Writing, filming and editing short-form video for fitness, wellness and beauty brands.'},
+  {w:'Jun to Aug 2024',r:'Data Science Intern',o:'Rockstar Games',d:'Built a machine learning data product and production pipeline to predict player behavior and engagement. Analyzed large datasets with Python, Spark, SQL and Tableau, and presented findings to strategy, marketing and security stakeholders.'},
+  {w:'Jun to Aug 2023',r:'Software Engineering Intern',o:'21.co',d:'On a team of five, built a mock exchange-traded product portfolio app with React, FastAPI and AWS. Led the interface and wired in real-time data.'},
+  {w:'2023 to 2024',r:'Research Programmer',o:'University of Vermont',d:'Built a PyTorch CycleGAN model that turns images of damaged leaves into healthy ones. Used Matomo analytics to improve patient recruitment for blood pressure trials.'},
+  {w:'2021 to 2024',r:'Event Coordinator and Advising Assistant',o:'University of Vermont',d:'Co-led three annual UVM Women in STEM conferences, planned events with employer partners and advised students on careers and courses.'},
+  {w:'2021 to 2023',r:'TA, Drupal Developer and SWiCS President',o:'University of Vermont',d:'Taught Data Structures in C++ and Intro to Python, kept university sites WCAG accessible in Drupal, and led the Society of Women in Computer Science.'},
+  {w:'2019 to 2022',r:'Teaching',o:'Girls Who Code, Kode With Klossy, Code Ninjas',d:'Taught web development and JavaScript to kids and teens, from age 5 to high school.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('projects').innerHTML=projects.map(p=>`<a class="proj" href="${esc(p.u)}" target="_blank" rel="noopener"><div class="pic"><img src="img/${p.img}.jpg" alt="" loading="lazy"></div><div class="body"><span class="meta">${esc(p.y)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="arrow">View project →</span></div></a>`).join('');
-document.getElementById('rows').innerHTML=jobs.map(j=>`<div class="row"><div class="when">${esc(j.w)}</div><div><h3>${esc(j.r)}</h3><span class="org">${esc(j.o)}</span></div><p>${esc(j.d)}</p></div>`).join('');
+document.getElementById('projects').innerHTML=projects.map(p=>`<a class="proj" href="${esc(p.u)}" target="_blank" rel="noopener"><div class="pic"><img src="img/${p.img}.jpg" alt="" loading="lazy"></div><div class="body"><span class="meta">${esc(p.y)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><span class="arrow">View →</span></div></a>`).join('');
+document.getElementById('rows').innerHTML=jobs.map(j=>`<div class="row"><div class="when">${j.now?'<b>Now</b>':''}${esc(j.w)}</div><div><h3>${esc(j.r)}</h3><span class="org">${esc(j.o)}</span></div><p>${esc(j.d)}</p></div>`).join('');
 }
 </script>
 </body>
