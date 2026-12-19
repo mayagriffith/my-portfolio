@@ -1,0 +1,5 @@
+# New static site lives in /site (no build step).
+[build]
+  base = "/"
+  publish = "site"
+  command = ""
